@@ -1,0 +1,78 @@
+using System;
+using System.Collections.Generic;
+
+namespace Mat
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            string textoMenu = "1 - Exemplo IF\n2 - Exemplo FOREACH\n0 - Sair";
+            int option;
+
+            do
+            {
+                Console.WriteLine(textoMenu);
+                Console.Write("Digite a opção: ");
+
+                // Tenta ler e converter a opção do usuário
+                bool valido = int.TryParse(Console.ReadLine(), out option);
+
+                if (!valido)
+                {
+                    Console.WriteLine("Opção inválida. Tente novamente.\n");
+                    continue;
+                }
+
+                switch (option)
+                {
+                    case 1:
+                        Console.Write("Digite sua idade: ");
+                        int idade = int.Parse(Console.ReadLine());
+
+                        Console.Write("Digite a quantidade de acompanhantes: ");
+                        int acompanhantes = int.Parse(Console.ReadLine());
+
+                        if (idade >= 18 && acompanhantes == 4)
+                        {
+                            Console.WriteLine("Acesso liberado!\n");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Acesso negado.\n");
+                        }
+                        break;
+
+                    case 2:
+                        Console.Write("Quantos números da série de Fibonacci deseja visualizar? ");
+                        int quantidade = int.Parse(Console.ReadLine());
+
+                        List<int> fibNumbers = new List<int> { 0, 1 };
+
+                        for (int i = 2; i < quantidade; i++)
+                        {
+                            int novoNumero = fibNumbers[i - 1] + fibNumbers[i - 2];
+                            fibNumbers.Add(novoNumero);
+                        }
+
+                        Console.WriteLine("Série de Fibonacci:");
+                        foreach (int num in fibNumbers)
+                        {
+                            Console.Write(num + " ");
+                        }
+                        Console.WriteLine("\n");
+                        break;
+
+                    case 0:
+                        Console.WriteLine("Saindo do programa...");
+                        break;
+
+                    default:
+                        Console.WriteLine("Opção inválida. Tente novamente.\n");
+                        break;
+                }
+
+            } while (option != 0);
+        }
+    }
+}
